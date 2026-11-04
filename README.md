@@ -24,6 +24,8 @@ Ne servir que `dist/`, jamais le dossier racine : le dossier de cadrage privé n
 
 La construction génère les URL canoniques, les liens de langue, `sitemap.xml` et `robots.txt` pour `https://aboubakaradramane.online`. Le fichier `public/_redirects` prépare une redirection permanente de `www` vers le domaine nu sur Netlify. Pour un autre hébergeur, appliquer la règle équivalente dans sa configuration : `https://www.aboubakaradramane.online/*` vers `https://aboubakaradramane.online/:splat` en HTTP 301. Ajouter les deux noms de domaine chez l’hébergeur, configurer les enregistrements DNS indiqués par celui-ci, puis vérifier les certificats HTTPS et la redirection avant publication.
 
+Sur Vercel, `vercel.json` utilise `npm run build` et publie `dist`. Le domaine `www` y est également redirigé vers le domaine nu. Choisir la racine du dépôt comme Root Directory ; l’accueil français est généré à `/`, l’anglais à `/en/`. Les pages de projet sont des fichiers statiques distincts et les chemins inconnus restent des erreurs 404.
+
 ## Modifier les contenus
 
 - `src/content.mjs` : identité, e-mail, WhatsApp, GitHub, projets, technologies, expertises.

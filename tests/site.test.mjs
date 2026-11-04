@@ -11,6 +11,16 @@ await build();
 const routes = ['/', ...allProjects.map(p => `/projets/${p.slug}/`), '/404.html', '/en/', ...allProjects.map(p => `/en/projects/${p.slug}/`), '/en/404.html'];
 const documents = await Promise.all(routes.map(async route => ({ route, html: await readFile('dist' + (route.endsWith('/') ? route + 'index.html' : route), 'utf8') })));
 
+test('Vercel publishes the generated multi-page site', async () => {
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+  assert.equal(config.buildCommand, 'npm run build');
+  assert.equal(config.outputDirectory, 'dist');
+  assert.ok(!config.rewrites?.length, 'Unknown routes must not fall through to the homepage');
+  assert.ok(documents.find(d => d.route === '/').html.includes('<html lang="fr">'));
+  assert.ok(documents.find(d => d.route === '/en/').html.includes('<html lang="en">'));
+  assert.ok((await stat('dist/404.html')).isFile());
+});
+
 test('all local links, anchors, scripts, fonts and media resolve inside dist', async () => {
   for (const { route, html } of documents) {
     for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
