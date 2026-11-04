@@ -2,8 +2,8 @@
 export const profile = {
   name: 'ABOUBAKAR ADRAMANE', email: 'faouziatoudounna@gmail.com',
   github: 'https://github.com/Sidicke', whatsapp: '+2290168765927', location: 'Bénin',
-  portrait: { src: '/assets/portrait-hero.png', alt: 'ABOUBAKAR ADRAMANE', width: 1536, height: 1024, position: '50% 50%', fit: 'cover' },
-  aboutPhoto: null,
+  portrait: { src: '/assets/portrait-hero-photo.jpg', alt: 'Aboubakar Adramane en costume bleu', width: 6000, height: 4000, position: '50% 42%', fit: 'cover' },
+  aboutPhoto: { src: '/assets/portrait-about-photo.jpg', alt: 'Aboubakar Adramane avec son ordinateur', width: 6000, height: 4000, position: '55% 35%', fit: 'cover' },
 };
 export const projects = [
   {

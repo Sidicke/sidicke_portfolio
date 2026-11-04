@@ -318,3 +318,4 @@ body .project[data-reveal="project"].is-inview .project-heading h3.heading-visib
 /* Anchor targets sit beneath the sticky header on both viewport sizes. */
 #projets,#expertises,#a-propos,#contact{scroll-margin-top:0}
 .about-portrait>img{object-fit:contain;object-position:center top}
+.about-portrait:has(>img) figcaption{background:#f4f7faeb;color:var(--navy);padding:10px 14px;border-radius:3px;width:fit-content;max-width:calc(100% - 50px)}
