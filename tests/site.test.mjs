@@ -16,9 +16,30 @@ test('Vercel publishes the generated multi-page site', async () => {
   assert.equal(config.buildCommand, 'npm run build');
   assert.equal(config.outputDirectory, 'dist');
   assert.ok(!config.rewrites?.length, 'Unknown routes must not fall through to the homepage');
+  assert.ok(!config.redirects?.length, 'Domain redirects are managed once in Vercel settings');
   assert.ok(documents.find(d => d.route === '/').html.includes('<html lang="fr">'));
   assert.ok(documents.find(d => d.route === '/en/').html.includes('<html lang="en">'));
   assert.ok((await stat('dist/404.html')).isFile());
+});
+
+test('production pages and client code point to real static resources', async () => {
+  for (const { route, html } of documents) {
+    assert.ok(html.includes('href="/styles.css"'), `${route}: stylesheet is rooted`);
+    assert.ok(html.includes('src="/app.js"'), `${route}: script is rooted`);
+    assert.ok(!/(?:href|src)="(?:[^\"]*localhost|\/dist\/)/i.test(html), route);
+  }
+  const css=await readFile('dist/styles.css','utf8');
+  const app=await readFile('dist/app.js','utf8');
+  const workflow=await readFile('dist/workflow.js','utf8');
+  assert.match(css, /@font-face/);
+  assert.ok(!/^\s*<!doctype html/i.test(css));
+  assert.match(app, /import\s*\{\s*transition\s*\}\s*from\s*['"]\.\/workflow\.js['"]/);
+  assert.match(workflow, /export\s+function\s+transition/);
+  for (const match of css.matchAll(/url\(['"]?(\/assets\/[^)'"\s]+)['"]?\)/g)) {
+    assert.ok((await stat(`dist${match[1]}`)).isFile(), match[1]);
+  }
+  assert.equal((await readFile('dist/assets/geist.woff2')).subarray(0,4).toString(), 'wOF2');
+  assert.equal((await readFile('dist/assets/tekbot-interview-web.mp4')).subarray(4,8).toString(), 'ftyp');
 });
 
 test('all local links, anchors, scripts, fonts and media resolve inside dist', async () => {

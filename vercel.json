@@ -1,13 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.aboubakaradramane.online" }],
-      "destination": "https://aboubakaradramane.online/:path*",
-      "permanent": true
-    }
-  ]
+  "outputDirectory": "dist"
 }
