@@ -1,5 +1,24 @@
+# Dépendances et fichiers générés
 node_modules/
 dist/
 reports/
-.DS_Store
 __pycache__/
+*.pyc
+
+# Fichiers locaux et secrets
+.DS_Store
+.env
+.env.*
+!.env.example
+.agents/
+.codex/
+.aws/
+
+# Documents et médias de travail locaux
+/portfolio-astra/
+/docs/
+/fiche.md
+/*.jpeg
+/*.jpg
+/*.png
+/*.mp4

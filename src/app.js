@@ -208,8 +208,8 @@ document.querySelectorAll('[data-workflow]').forEach(root => {
     root.dataset.state = state;
     if (!reduced.matches && status.animate) status.animate([{ opacity: .5, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'cubic-bezier(.16,1,.3,1)' });
     launch.hidden = state !== 'idle' && state !== 'complete';
-    launch.textContent = `${state === 'complete' ? tx.replaySimulation : tx.launchSimulation} ↗`;
-    approve.textContent = `${tx.approveContact} →`;
+    launch.querySelector('[data-workflow-launch-label]').textContent = state === 'complete' ? tx.replaySimulation : tx.launchSimulation;
+    approve.querySelector('[data-workflow-approve-label]').textContent = tx.approveContact;
     reset.textContent = tx.resetSimulation;
     approve.hidden = state !== 'review';
     reset.hidden = state === 'idle';
