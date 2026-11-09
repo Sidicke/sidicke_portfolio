@@ -2,9 +2,15 @@ export default {
   code: 'fr', locale: 'fr-FR', alternate: 'en', ogLocale: 'fr_FR',
   homePath: '/', casePrefix: '/projets', languageName: 'Français',
   meta: {
-    homeTitle: 'ABOUBAKAR ADRAMANE · Développeur backend & orchestrateur IA',
-    homeDescription: 'ABOUBAKAR ADRAMANE, développeur backend et orchestrateur IA au Bénin. Frontend, backend, agents et outils IA : construire des applications et vérifier leurs résultats.',
+    homeTitle: 'Aboubakar Adramane — Développeur Backend Python & intégration IA',
+    homeDescription: 'Aboubakar Adramane, développeur backend Python au Bénin : intégration IA, orchestration d’agents et développement d’applications.',
     caseSuffix: 'ABOUBAKAR ADRAMANE',
+    caseStudies: {
+      'hopitel': { title: 'HOPITEL — Backend d’un prototype e-santé', description: 'Contribution principalement backend au prototype académique HOPITEL, réalisé en binôme avec Django REST Framework et PostgreSQL.' },
+      'climate-insight': { title: 'Climate Insight — Contribution backend', description: 'Contribution backend au projet collectif Climate Insight, consacré à l’information climatique et classé deuxième au GAIAthon 2025.' },
+      'tekbot-robotics': { title: 'Tekbot Robotics — Pôle IT et développement IA', description: 'Rôle de chef de pôle IT et développeur IA au sein de l’équipe Tekbot Robotics, quart de finaliste du challenge 2025.' },
+      'automatisation-prospection': { title: 'Prospection — Workflow avec validation humaine', description: 'Construction d’un workflow reliant recherche de prospects, analyse et déclenchement de contact avec validation humaine.' },
+    },
     notFoundTitle: 'Page introuvable · ABOUBAKAR ADRAMANE',
     notFoundDescription: 'Retrouvez le portfolio d’ABOUBAKAR ADRAMANE, développeur backend et orchestrateur IA au Bénin.',
   },

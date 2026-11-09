@@ -180,6 +180,35 @@ test('production metadata identifies the person and uses the canonical domain', 
   assert.ok(sitemap.includes('https://aboubakaradramane.online/en/projects/hopitel/'));
   assert.ok(!/localhost|127\.0\.0\.1/.test(sitemap));
 });
+test('localized SEO metadata describes the profile and each case study', async () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const { route, html } of documents.filter(d => !d.route.includes('404'))) {
+    const title = html.match(/<title>(.*?)<\/title>/)[1];
+    const description = html.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(!titles.has(title), `${route}: duplicate title`);
+    assert.ok(!descriptions.has(description), `${route}: duplicate description`);
+    titles.add(title);
+    descriptions.add(description);
+    assert.ok(html.includes('property="og:image" content="https://aboubakaradramane.online/assets/portrait-hero-photo.jpg"'), route);
+    assert.ok(html.includes('name="twitter:image" content="https://aboubakaradramane.online/assets/portrait-hero-photo.jpg"'), route);
+  }
+  assert.match(documents.find(d => d.route === '/').html, /<title>.*Backend Python.*intégration IA/);
+  assert.match(documents.find(d => d.route === '/en/').html, /<title>.*Python Backend Developer.*AI Integration/);
+  assert.ok((await stat('dist/assets/portrait-hero-photo.jpg')).isFile());
+});
+test('ProfilePage structured data links to Person only on homepages', () => {
+  for (const { route, html } of documents) {
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    const person = schemas.find(schema => schema['@type'] === 'Person');
+    const pages = schemas.filter(schema => schema['@type'] === 'ProfilePage');
+    assert.equal(pages.length, route === '/' || route === '/en/' ? 1 : 0, route);
+    if (pages.length) {
+      assert.equal(pages[0].mainEntity['@id'], person['@id']);
+      assert.equal(pages[0].url, `https://aboubakaradramane.online${route}`);
+    }
+  }
+});
 test('critical text pairs meet AA', () => {
   const luminance = hex => {
     const rgb = hex.match(/\w\w/g).map(v => parseInt(v, 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);

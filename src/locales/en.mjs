@@ -2,9 +2,15 @@ export default {
   code: 'en', locale: 'en', alternate: 'fr', ogLocale: 'en_US',
   homePath: '/en/', casePrefix: '/en/projects', languageName: 'English',
   meta: {
-    homeTitle: 'ABOUBAKAR ADRAMANE · Backend Developer & AI Workflow Orchestrator',
-    homeDescription: 'ABOUBAKAR ADRAMANE is a backend developer and AI workflow orchestrator based in Benin. Frontend, backend, AI agents and tools—brought together in coherent, verified applications.',
+    homeTitle: 'Aboubakar Adramane — Python Backend Developer & AI Integration',
+    homeDescription: 'Aboubakar Adramane is a Python backend developer in Benin, working on AI integration, agent orchestration and application development.',
     caseSuffix: 'ABOUBAKAR ADRAMANE',
+    caseStudies: {
+      'hopitel': { title: 'HOPITEL — Backend for a health prototype', description: 'Primarily backend contribution to HOPITEL, an academic prototype built as a pair using Django REST Framework and PostgreSQL.' },
+      'climate-insight': { title: 'Climate Insight — Backend contribution', description: 'Backend contribution to the Climate Insight team project on climate information, awarded second place nationally at GAIAthon 2025.' },
+      'tekbot-robotics': { title: 'Tekbot Robotics — IT lead and AI development', description: 'IT lead and AI developer on the Tekbot Robotics team, which reached the quarter-finals of the 2025 challenge.' },
+      'automatisation-prospection': { title: 'Prospecting — Human-reviewed workflow', description: 'Building a workflow connecting prospect research, analysis and contact triggering with human review.' },
+    },
     notFoundTitle: 'Page not found · ABOUBAKAR ADRAMANE',
     notFoundDescription: 'Explore the portfolio of ABOUBAKAR ADRAMANE, a backend developer and AI workflow orchestrator based in Benin.',
   },
