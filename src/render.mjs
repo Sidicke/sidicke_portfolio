@@ -39,6 +39,7 @@ function hero(locale) {
         <div class="hero-captions">
           <div class="hero-caption hero-caption-1 is-active" data-caption="1">
             <div class="hero-kicker-row">
+              <img class="hero-avatar" src="${esc(profile.portrait.src)}" alt="" width="120" height="120" decoding="async">
               <span class="status-badge-ok"><span class="status-dot-ok"></span>${esc(c.badge)}</span>
               <span class="eyebrow">${esc(c.eyebrow)}</span>
             </div>
@@ -60,6 +61,11 @@ function hero(locale) {
             <span class="eyebrow">03 · ${esc(locale==='en'?'Visual Craft & 3D':'Image, Vidéo & 3D')}</span>
             <h2>${esc(c.captionThreeTitle)}</h2>
             <p>${esc(c.captionThreeText)}</p>
+            <div class="hero-proof-strip">
+              <a class="hero-proof-item" href="#projets" aria-label="${esc(locale === 'en' ? 'Tekbot interview' : 'Interview Tekbot')}"><img src="/media/projects/tekbot/interview-poster.webp" alt="" width="240" height="426" loading="lazy" decoding="async"><span>${esc(locale === 'en' ? 'Interview' : 'Interview')}</span></a>
+              <a class="hero-proof-item" href="#projets" aria-label="${esc(locale === 'en' ? 'ZennShop launch film' : 'Film ZennShop')}"><img src="/media/projects/zennshop/launch-16x9-poster.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>${esc(locale === 'en' ? 'Launch film' : 'Film')}</span></a>
+              <a class="hero-proof-item" href="#projets" aria-label="${esc(locale === 'en' ? '3D turntable' : 'Turntable 3D')}"><img src="/media/blender/turntable-poster.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><span>3D</span></a>
+            </div>
             <a class="text-link" href="#projets">${esc(c.ctaProofs)} ${arrow}</a>
           </div>
         </div>

@@ -25,6 +25,8 @@
 - `README.md` mis à jour : stack, palette 60-30-10, médias, ZennShop, commandes et limites.
 - `tests/browser_qa.py` réécrit pour le site actuel : 390, 768 et 1440 px, ZennShop, Tekbot, films, workflow, EN et mouvement réduit.
 - Focus visible des boutons orange renforcé : anneau clair sur `#FF6B2C`.
+- Passage mobile : photo de profil dans le hero, troisième temps rempli par trois vignettes de preuves, hero raccourci de `230vh` à `172vh`, objet 3D atténué, en-tête plus opaque, retours au toucher sur les cartes.
+- Petits écrans : règles dédiées à `<= 359px`, à `max-height: 740px` et à `max-height: 620px` pour que le hero tienne sans chevaucher l’en-tête ni le lecteur.
 
 ## 3. Ce qui reste à faire
 1. Tester Safari et iOS ; non fait dans cette session.
@@ -54,6 +56,8 @@
 - `npm test` : 20/20 passent.
 - `node scripts/check-production.mjs http://localhost:4173` : pages et ressources OK.
 - `python3 tests/browser_qa.py` : OK. Captures dans `reports/`.
+- Hauteur d’accueil mobile ramenée de 17 332 px à 16 842 px.
+- Hero mobile vérifié à 320×568, 360×640, 390×844, 414×896 et 768×1024 : pas de débordement, pas de chevauchement avec l’en-tête.
 - Vérifications visuelles 390, 768 et 1440 px : pas de débordement horizontal.
 - Modal Tekbot 9:16 et film ZennShop 16:9 : lecture et contrôles OK.
 - Simulateur testé jusqu’à `complete`, quatre étapes vertes.
