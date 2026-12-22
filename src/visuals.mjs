@@ -1,42 +1,167 @@
 import { icon } from './icons.mjs';
-import { profile } from './content.mjs';
 import { getLocale } from './i18n.mjs';
 import { esc } from './layout.mjs';
 
-export function photo(media,className='',eager=false) {
- return `<img class="${className}" src="${esc(media.src)}" alt="${esc(media.alt)}" width="${Number(media.width)||1000}" height="${Number(media.height)||1200}" ${eager?'fetchpriority="high"':'loading="lazy"'} style="object-position:${esc(media.position||'center')};object-fit:${media.fit==='cover'?'cover':'contain'}">`;
+export function photo(media, className='', eager=false) {
+  return `<img class="${className}" src="${esc(media.src)}" alt="${esc(media.alt)}" width="${Number(media.width)||1000}" height="${Number(media.height)||1200}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async" style="object-position:${esc(media.position||'center')};object-fit:${media.fit==='cover'?'cover':'contain'}">`;
 }
-export function system(locale='fr') {
- const t=getLocale(locale).ui;
- return `<div class="system-visual" data-system="orchestration" data-tilt><div class="system-stage"><div class="system-grid" aria-hidden="true"></div><div class="identity-plane">${profile.portrait?photo(profile.portrait,'hero-photo',true):'<span class="identity-monogram" aria-hidden="true">aa.</span>'}<span class="identity-caption">ABOUBAKAR ADRAMANE</span></div><div class="system-stack" aria-hidden="true"><div class="system-plane plane-input"><span class="plane-index">${locale==='en'?'Input':'Entrée'}</span><strong data-node-input>${esc(t.systemAIInput)}</strong><span class="plane-rule"></span></div><div class="system-plane plane-process"><span class="plane-index">${locale==='en'?'Orchestration':'Organisation'}</span><strong data-node-process>${esc(t.systemAIProcess)}</strong><span class="plane-dots"><i></i><i></i><i></i></span></div><div class="system-plane plane-result"><span class="plane-index">${locale==='en'?'Review':'Contrôle'}</span><strong data-node-result>${esc(t.systemAIResult)}</strong>${icon('check', 'icon plane-check')}</div><div class="system-spine"></div></div><span class="system-axis" aria-hidden="true">${esc(t.systemAxis)}</span></div><div class="system-controls" data-enhanced><span>${esc(t.systemModes)}</span><div role="group" aria-label="${esc(t.systemGroup)}"><button type="button" data-system-button="backend" aria-pressed="false">${esc(t.systemBackend)}</button><button type="button" data-system-button="orchestration" aria-pressed="true">${esc(t.systemOrchestration)}</button></div></div><p class="system-description" aria-live="polite">${esc(t.systemOrchestrationDescription)}</p></div>`;
+
+export function architectureVisual(locale='fr', large=false) {
+  const en = locale === 'en';
+  return `<div class="architecture-visual${large?' is-large':''}" role="img" aria-label="${en?'Documented architecture: React web and Flutter mobile clients, a Django REST Framework API and PostgreSQL':'Architecture documentée : React web et Flutter mobile, une API Django REST Framework et PostgreSQL'}">
+    <div class="stage-topbar">
+      <span class="stage-dot-group"><i></i><i></i><i></i></span>
+      <span class="stage-uri">hopitel.architecture · Soutenance 2026</span>
+      <span class="stage-pill">${en?'Multi-role API':'API Multi-rôles'}</span>
+    </div>
+    <div class="hopitel-cockpit">
+      <div class="arch-clients">
+        <div class="arch-node arch-client-node">
+          <small>${en?'Web Portal':'Portail Web'}</small>
+          <strong>React</strong>
+          <span>${en?'Hospitals & doctors':'Hôpitaux & médecins'}</span>
+        </div>
+        <div class="arch-node arch-client-node">
+          <small>${en?'Mobile App':'App Mobile'}</small>
+          <strong>Flutter</strong>
+          <span>${en?'Patient care journey':'Suivi parcours patient'}</span>
+        </div>
+      </div>
+      <div class="arch-bus" aria-hidden="true">
+        <svg viewBox="0 0 320 36" class="arch-svg" fill="none">
+          <path d="M78 2 V18 H242 V2" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+          <path d="M160 18 V34" stroke="#FF6B2C" stroke-width="2"/>
+          <circle cx="160" cy="18" r="3.5" fill="#FF6B2C"/>
+        </svg>
+      </div>
+      <div class="arch-node arch-core">
+        <div class="arch-core-head">
+          <small>BACKEND CORE</small>
+          <span class="arch-jwt">JWT · RBAC</span>
+        </div>
+        <strong>Django REST Framework</strong>
+        <span>${en?'Permissions · appointments · consultations · PDF results':'Permissions · rendez-vous · consultations · résultats PDF'}</span>
+      </div>
+      <span class="arch-wire" aria-hidden="true"></span>
+      <div class="arch-node arch-data">
+        <small>${en?'Relational storage':'Socle relationnel'}</small>
+        <strong>PostgreSQL</strong>
+        <span>${en?'Shared rules & patient records':'Règles partagées & dossiers'}</span>
+      </div>
+    </div>
+  </div>`;
 }
-export function projectMedia(p,large=false,locale='fr') {
- const t=getLocale(locale).ui;
- if(p.cover) return `<figure class="project-media actual-media" data-project-media="${p.slug}">${photo(p.cover)}${p.cover.caption?`<figcaption>${esc(p.cover.caption)}</figcaption>`:''}</figure>`;
- const concepts={
-  health:`<div class="health-brand"><img src="/assets/hopitel-logo.webp" alt="${esc(locale==='en'?'HOPITEL logo':'Logo HOPITEL')}" width="2400" height="2400"></div><div class="health-system" aria-label="${esc(t.architectureAlt)}"><div class="health-clients"><span>${locale==='en'?'Web interface':'Interface web'} <b>React</b></span><span>${locale==='en'?'Mobile app':'Application mobile'} <b>Flutter</b></span></div><span class="diagram-wire" aria-hidden="true"></span><div class="health-core"><strong>API</strong><small>Django REST Framework</small></div><span class="diagram-wire" aria-hidden="true"></span><div class="health-db">${locale==='en'?'Data':'Données'} <b>PostgreSQL</b></div></div>`,
-  climate:`<div class="climate-globe" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i style="--i:${i}"></i>`).join('')}<span class="orbit-line"></span><span class="globe-marker"></span></div><div class="climate-title" aria-hidden="true">${locale==='en'?'Observe.<br>Interpret.<br><em>Inform.</em>':'Observer.<br>Interpréter.<br><em>Informer.</em>'}</div><span class="climate-legend">${locale==='en'?'Data → interpretation → information':'Données → interprétation → information'}</span>`,
-  robot:`<div class="video-cover"><img src="/assets/tekbot-interview-cover.webp" width="500" height="889" alt="${esc(t.interviewAlt)}"><span class="video-play">${icon('play')}</span><span class="video-duration">00:43</span></div><div class="video-context"><span class="eyebrow">TEKBOT Robotics Challenge</span><strong>${esc(t.interviewCardTitle)}</strong><span>${esc(t.interviewDuration)}</span></div>`,
-  workflow:`<div class="workflow-art-title">${locale==='en'?'Find.<br>Review.<br><em>Decide.</em>':'Rechercher.<br>Analyser.<br><em>Décider.</em>'}</div><div class="workflow-art-tools"><span>Google Maps + Apify</span><b>${icon('down')}</b><span>${locale==='en'?'Summary document':'Document de synthèse'}</span><b>${icon('down')}</b><span>${locale==='en'?'Human review':'Validation humaine'}</span><b>${icon('down')}</b><span>Telegram → WhatsApp</span></div>`,
- };
- const transition=p.kind==='robot'?'media-interview':' media-art';
- const concept=p.kind==='health'&&large?`<div class="health-brand health-brand-hero"><img src="/assets/hopitel-logo.webp" alt="${esc(locale==='en'?'HOPITEL logo':'Logo HOPITEL')}" width="2400" height="2400"></div>`:concepts[p.kind];
- const caption=p.kind==='health'?(locale==='en'?'Web, mobile and data architecture':'Architecture web, mobile et données'):(locale==='en'?'Concept diagram':'Schéma de principe');
- return `<figure class="project-media media-${p.kind}${large?' media-large':''}${transition}" data-project-media="${p.slug}"><div class="media-top"><span>${esc(p.category)}</span><span>${esc(p.year||(locale==='en'?'Personal workflow':'Workflow personnel'))}</span></div><div class="media-composition">${concept}</div>${p.kind==='robot'?'':`<figcaption>${esc(caption)}</figcaption>${icon('upRight', 'icon media-open')}`}</figure>`;
+
+export function climateVisual(locale='fr', large=false) {
+  const en = locale === 'en';
+  const steps = en
+    ? [['Observe','Satellite & climate inputs'],['Interpret','Backend processing'],['Inform','Readable indicators'],['Support','Farmers & communities']]
+    : [['Observer','Flux climat & satellite'],['Interpréter','Traitement backend'],['Informer','Indicateurs lisibles'],['Accompagner','Populations & agriculteurs']];
+  return `<div class="climate-visual${large?' is-large':''}" role="img" aria-label="${en?'Climate observation, interpretation and information flow':'Chaîne observation, interprétation et information climatique'}">
+    <div class="stage-topbar">
+      <span class="stage-uri">climate-insight · GAIAthon 2025</span>
+      <span class="stage-pill stage-pill-ok">${en?'2nd Place Nationally':'2ᵉ Place Nationale'}</span>
+    </div>
+    <div class="climate-radar-wrap" aria-hidden="true">
+      <svg viewBox="0 0 240 240" class="climate-radar-svg" fill="none">
+        <circle cx="120" cy="120" r="96" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+        <circle cx="120" cy="120" r="66" stroke="rgba(46,230,166,0.22)" stroke-dasharray="4 4" stroke-width="1"/>
+        <circle cx="120" cy="120" r="34" stroke="rgba(255,107,44,0.45)" stroke-width="1.2"/>
+        <line x1="24" y1="120" x2="216" y2="120" stroke="rgba(255,255,255,0.06)"/>
+        <line x1="120" y1="24" x2="120" y2="216" stroke="rgba(255,255,255,0.06)"/>
+        <path d="M120 120 L188 54" stroke="#2EE6A6" stroke-width="1.5"/>
+        <circle cx="188" cy="54" r="4" fill="#2EE6A6"/>
+        <circle cx="120" cy="120" r="5" fill="#FF6B2C"/>
+      </svg>
+    </div>
+    <ol class="climate-steps">${steps.map(([title,text],i)=>`<li style="--i:${i}"><small>0${i+1}</small><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`).join('')}</ol>
+  </div>`;
 }
-export function interviewPlayer(locale='fr') {
- const t=getLocale(locale).ui;
- const language=locale==='en'?`<span class="video-language">${esc(t.interviewLanguage)}-language audio</span>`:'';
- return `<dialog class="interview-dialog" data-interview aria-labelledby="interview-title"><div class="interview-dialog-inner"><div class="interview-dialog-head"><div><span class="eyebrow">TEKBOT Robotics Challenge 2025</span><h2 id="interview-title">${esc(t.videoTitle)}</h2></div><button type="button" class="video-close" data-video-close aria-label="${esc(t.videoClose)}">${esc(t.videoClose)} ${icon('close', 'icon close-icon')}</button></div><div class="video-player-wrap"><video controls playsinline preload="none" poster="/assets/tekbot-interview-cover.webp" width="478" height="850" aria-label="${esc(t.videoAria)}"><source data-video-source type="video/mp4"></video><p class="video-error" data-video-error hidden>${esc(t.videoError)}</p></div><p class="video-note">${esc(t.videoNote)} ${language}</p></div></dialog>`;
+
+export function robotStageVisual(locale='fr') {
+  const en = locale === 'en';
+  const t = getLocale(locale).ui;
+  const nodes = en
+    ? [['01 · Perception', 'Camera & dataset prep'], ['02 · Vision AI', 'Object classification'], ['03 · ROS Bus', 'System integration'], ['04 · Field Test', 'Quarter-finals · Team IT Lead']]
+    : [['01 · Perception', 'Caméra & préparation données'], ['02 · Vision IA', 'Classification d’objets'], ['03 · Bus ROS', 'Intégration logicielle'], ['04 · Terrain', 'Quarts de finale · Chef pôle IT']];
+  return `<div class="robot-stage">
+    <div class="robot-phone-col">
+      <div class="robot-phone-shell">
+        <img src="/media/projects/tekbot/interview-poster.webp" width="478" height="850" alt="${esc(t.interviewAlt)}" loading="lazy" decoding="async">
+        <span class="video-play">${icon('play')}</span>
+        <span class="video-duration">00:43</span>
+      </div>
+    </div>
+    <div class="robot-hud-col" aria-hidden="true">
+      <div class="stage-topbar">
+        <span class="stage-uri">tekbot.ros · 2025</span>
+        <span class="stage-pill">${en?'Quarter-finals':'Quarts de finale'}</span>
+      </div>
+      <div class="robot-hud-list">
+        ${nodes.map(([head, sub]) => `<div class="robot-hud-item"><strong>${esc(head)}</strong><span>${esc(sub)}</span></div>`).join('')}
+      </div>
+      <p class="robot-hud-caption">${en?'On-site human context · 9:16 video':'Contexte humain sur place · vidéo 9:16'}</p>
+    </div>
+  </div>`;
 }
-export function diagram(kind,locale='fr') {
- const ui=getLocale(locale).ui;
- const content=kind==='architecture'?ui.diagramArchitecture:kind==='climate'?ui.diagramClimate:ui.diagramRobot;
- const label=kind==='architecture'?ui.diagramArchitectureLabel:kind==='climate'?ui.diagramClimateLabel:ui.diagramRobotLabel;
- const caption=kind==='architecture'?ui.architectureCaption:ui.schemaCaption;
- return `<figure class="explanation-diagram flow-${kind}"><ol aria-label="${esc(label)}">${content.map(([title,body],i)=>`<li style="--node:${i}"><strong>${esc(title)}</strong><span>${esc(body)}</span></li>`).join('')}</ol><figcaption>${esc(caption)}</figcaption></figure>`;
+
+export function saasVisual(p, large=false, locale='fr', interactive=true) {
+  const en = locale === 'en';
+  const shots = p.media?.screenshots || [];
+  const desktop = shots.filter(s => s.width > 500).slice(0, 4);
+  const mobile = shots.find(s => s.width < 500);
+  const labels = en
+    ? ['Home', 'Marketplace', 'Seller shop', 'Product']
+    : ['Accueil', 'Marketplace', 'Boutique', 'Produit'];
+  const tabsMarkup = interactive
+    ? `<div class="saas-screen-tabs" role="group" aria-label="${en?'ZennShop screens':'Écrans ZennShop'}">
+          ${desktop.map((shot, i) => `<button type="button" class="saas-tab${i===0?' is-active':''}" data-saas-tab="${i}" data-saas-src="${esc(shot.src)}">${esc(labels[i] || shot.label || `#${i+1}`)}</button>`).join('')}
+        </div>`
+    : `<span class="stage-uri">zennshop.saas · XOF / Mobile Money</span>`;
+  return `<div class="saas-visual${large?' is-large':''}" ${interactive?'data-saas-showcase':''}>
+    <div class="saas-browser">
+      <div class="saas-browser-bar">
+        <span class="stage-dot-group"><i></i><i></i><i></i></span>
+        ${tabsMarkup}
+        <span class="saas-badge">${en?'Local v1':'v1 locale'}</span>
+      </div>
+      <div class="saas-viewport">
+        ${(interactive ? desktop : desktop.slice(0, 1)).map((shot, i) => `<img src="${esc(shot.src)}" alt="${en?'ZennShop screen':'Écran ZennShop'} · ${esc(labels[i] || shot.label || String(i+1))}" width="${shot.width||1440}" height="${shot.height||844}" loading="${large && i===0 ? 'eager' : 'lazy'}" decoding="async" data-saas-img="${i}" class="${i===0?'is-active':''}">`).join('')}
+      </div>
+    </div>
+    ${mobile && interactive ? `<div class="saas-phone-float"><img src="${esc(mobile.src)}" alt="${en?'ZennShop mobile':'ZennShop mobile'}" width="${mobile.width}" height="${mobile.height}" loading="lazy" decoding="async"></div>` : ''}
+  </div>`;
 }
+
+export function projectMedia(p, large=false, locale='fr', interactive=true) {
+  if (p.kind === 'health') return `<figure class="project-media media-health" data-project-media="${p.slug}">${architectureVisual(locale, large)}</figure>`;
+  if (p.kind === 'climate') return `<figure class="project-media media-climate" data-project-media="${p.slug}">${climateVisual(locale, large)}</figure>`;
+  if (p.kind === 'saas') return `<figure class="project-media media-saas" data-project-media="${p.slug}">${saasVisual(p, large, locale, interactive)}</figure>`;
+  if (p.kind === 'robot') return `<figure class="project-media media-robot" data-project-media="${p.slug}">${robotStageVisual(locale)}</figure>`;
+  return `<figure class="project-media media-workflow" data-project-media="${p.slug}"><div class="workflow-art"><span>${locale==='en'?'Find':'Rechercher'}</span><i></i><span>${locale==='en'?'Summarise':'Synthétiser'}</span><i></i><span>${locale==='en'?'Decide':'Décider'}</span><i></i><span>${locale==='en'?'Contact':'Contacter'}</span></div></figure>`;
+}
+
+export function caseVisual(p, locale='fr') {
+  if (p.kind === 'robot') {
+    return `<div class="case-robot"><img src="/media/projects/tekbot/interview-poster.webp" width="478" height="850" alt="${esc(getLocale(locale).ui.interviewAlt)}" loading="eager" decoding="async"><button class="btn btn-accent" type="button" data-proof-open="tekbot-interview">${icon('play')} ${esc(locale==='en'?'Watch the interview':'Regarder l’interview')}</button></div>`;
+  }
+  if (p.kind === 'saas') {
+    return `<div class="case-saas">${saasVisual(p, true, locale)}<a class="btn btn-accent" href="#captures">${esc(locale==='en'?'See the screenshots':'Voir les captures')} ${icon('down')}</a></div>`;
+  }
+  if (p.kind === 'health') return architectureVisual(locale, true);
+  if (p.kind === 'climate') return climateVisual(locale, true);
+  return projectMedia(p, true, locale);
+}
+
+export function diagram(kind, locale='fr') {
+  const ui = getLocale(locale).ui;
+  const content = kind === 'architecture' ? ui.diagramArchitecture : kind === 'climate' ? ui.diagramClimate : ui.diagramRobot;
+  const label = kind === 'architecture' ? ui.diagramArchitectureLabel : kind === 'climate' ? ui.diagramClimateLabel : ui.diagramRobotLabel;
+  const caption = kind === 'architecture' ? ui.architectureCaption : ui.schemaCaption;
+  return `<figure class="explanation-diagram flow-${kind}"><ol aria-label="${esc(label)}">${content.map(([title,body],i)=>`<li style="--node:${i}"><strong>${esc(title)}</strong><span>${esc(body)}</span></li>`).join('')}</ol><figcaption>${esc(caption)}</figcaption></figure>`;
+}
+
 export function workflowDemo(locale='fr') {
- const t=getLocale(locale).ui;
- return `<div class="workflow-demo" data-workflow data-state="idle"><div class="workflow-demo-head"><span class="eyebrow">${esc(t.workflowHead)}</span><span class="demo-badge">${esc(t.simulation)}</span></div><ol class="workflow-steps" aria-label="${esc(t.workflowStepsLabel)}"><li data-step="0"><span class="step-mark">${icon('search')}</span><strong>${esc(t.stepSearch)}</strong><p>${esc(t.stepSearchText)}</p></li><li data-step="1"><span class="step-mark">${icon('list')}</span><strong>${esc(t.stepAnalyze)}</strong><p>${esc(t.stepAnalyzeText)}</p></li><li data-step="2"><span class="step-mark">${icon('check')}</span><strong>${esc(t.stepReview)}</strong><p>${esc(t.stepReviewText)}</p></li><li data-step="3"><span class="step-mark">${icon('upRight')}</span><strong>${esc(t.stepContact)}</strong><p>${esc(t.stepContactText)}</p></li></ol><div class="workflow-console"><div><span class="console-label">${esc(t.fictiveExample)}</span><p data-workflow-status role="status">${esc(t.workflowIdle)}</p></div><div class="workflow-actions" data-enhanced><button class="button" data-workflow-launch><span data-workflow-launch-label>${esc(t.launchSimulation)}</span> ${icon('upRight', 'icon arrow')}</button><button class="button" data-workflow-approve hidden><span data-workflow-approve-label>${esc(t.approveContact)}</span> ${icon('right', 'icon arrow')}</button><button class="text-button" data-workflow-reset hidden>${esc(t.resetSimulation)}</button></div></div><p class="demo-disclaimer">${esc(t.workflowDisclaimer)}</p></div>`;
+  const t = getLocale(locale).ui;
+  return `<div class="workflow-demo liquid-glass" data-workflow data-state="idle"><div class="workflow-demo-head"><div><span class="eyebrow">${esc(t.workflowHead)}</span><h3>Atelier Horizon</h3></div><span class="demo-badge">${esc(t.simulation)}</span></div><ol class="workflow-steps" aria-label="${esc(t.workflowStepsLabel)}"><li data-step="0"><span class="step-mark">${icon('search')}</span><strong>${esc(t.stepSearch)}</strong><p>${esc(t.stepSearchText)}</p></li><li data-step="1"><span class="step-mark">${icon('list')}</span><strong>${esc(t.stepAnalyze)}</strong><p>${esc(t.stepAnalyzeText)}</p></li><li data-step="2"><span class="step-mark">${icon('check')}</span><strong>${esc(t.stepReview)}</strong><p>${esc(t.stepReviewText)}</p></li><li data-step="3"><span class="step-mark">${icon('upRight')}</span><strong>${esc(t.stepContact)}</strong><p>${esc(t.stepContactText)}</p></li></ol><div class="workflow-console"><div><span class="console-label">${esc(t.fictiveExample)}</span><p data-workflow-status role="status">${esc(t.workflowIdle)}</p></div><div class="workflow-actions" data-enhanced><button class="btn btn-accent" type="button" data-workflow-launch><span data-workflow-launch-label>${esc(t.launchSimulation)}</span> ${icon('upRight', 'icon arrow')}</button><button class="btn btn-ok" type="button" data-workflow-approve hidden><span data-workflow-approve-label>${esc(t.approveContact)}</span> ${icon('right', 'icon arrow')}</button><button class="text-button" type="button" data-workflow-reset hidden>${esc(t.resetSimulation)}</button></div></div><p class="demo-disclaimer">${esc(t.workflowDisclaimer)}</p></div>`;
 }

@@ -33,5 +33,6 @@ export async function build() {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   await build();
-  console.log('Build terminé : pages FR/EN, 8 études de cas et pages 404 dans dist/.');
+  const { allProjects } = await import('../src/content.mjs');
+  console.log(`Build terminé : pages FR/EN, ${allProjects.length} projets (${allProjects.length * 2} études de cas) et pages 404 dans dist/.`);
 }

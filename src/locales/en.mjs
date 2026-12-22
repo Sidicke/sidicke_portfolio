@@ -2,14 +2,15 @@ export default {
   code: 'en', locale: 'en', alternate: 'fr', ogLocale: 'en_US',
   homePath: '/en/', casePrefix: '/en/projects', languageName: 'English',
   meta: {
-    homeTitle: 'Aboubakar Adramane — Python Backend Developer & AI Integration',
-    homeDescription: 'Aboubakar Adramane is a Python backend developer in Benin, working on AI integration, agent orchestration and application development.',
+    homeTitle: 'Aboubakar Adramane — Agentic Developer: systems, AI, motion & 3D',
+    homeDescription: 'Aboubakar Adramane is an agentic developer in Benin: backend applications, AI automation, motion design, video editing and Blender 3D.',
     caseSuffix: 'ABOUBAKAR ADRAMANE',
     caseStudies: {
       'hopitel': { title: 'HOPITEL — Backend for a health prototype', description: 'Primarily backend contribution to HOPITEL, an academic prototype built as a pair using Django REST Framework and PostgreSQL.' },
       'climate-insight': { title: 'Climate Insight — Backend contribution', description: 'Backend contribution to the Climate Insight team project on climate information, awarded second place nationally at GAIAthon 2025.' },
       'tekbot-robotics': { title: 'Tekbot Robotics — IT lead and AI development', description: 'IT lead and AI developer on the Tekbot Robotics team, which reached the quarter-finals of the 2025 challenge.' },
       'automatisation-prospection': { title: 'Prospecting — Human-reviewed workflow', description: 'Building a workflow connecting prospect research, analysis and contact triggering with human review.' },
+      'zennshop': { title: 'ZennShop — A developed SaaS, v1 running locally', description: 'ZennShop is a multi-vendor marketplace designed and built by Aboubakar Adramane. The first version is ready and runs locally; a demo is available on request.' },
     },
     notFoundTitle: 'Page not found · ABOUBAKAR ADRAMANE',
     notFoundDescription: 'Explore the portfolio of ABOUBAKAR ADRAMANE, a backend developer and AI workflow orchestrator based in Benin.',
@@ -229,6 +230,43 @@ export default {
         {id:'limites',label:'Status & limitations',title:'A workflow demonstration, with no real outreach.',paragraphs:[
           'The portfolio simulation uses fictional data. It makes no live Google Maps, Apify, Telegram or WhatsApp calls and sends no real message.',
           'No time saving, conversion rate, prospect volume or business outcome has been measured and is claimed here.'
+        ]},
+      ],
+    },
+    'zennshop': {
+      category: 'Developed SaaS',
+      title: 'A SaaS product I designed and built.',
+      summary: 'A multi-vendor marketplace for West Africa: verified shops, Mobile Money payments and order tracking. The first version runs locally, with a demo on request.',
+      role: 'Product design, design system, front-end and back-end development, launch film',
+      context: 'SaaS product · v1 available locally', status: 'SaaS · v1 available (local)',
+      tags: ['Next.js 16','React 19','NestJS 11','PostgreSQL / Prisma','Tailwind CSS 4','Socket.io','PayDunya'],
+      takeaway: 'A product for commerce that already happens on WhatsApp, with the shop, orders and payments in one place.',
+      chapters:[
+        {id:'probleme',label:'The problem',title:'Merchants sell on WhatsApp. Buyers want a guarantee.',paragraphs:[
+          'In Benin and the wider region, many merchants sell through WhatsApp and social media. They lose orders, lack a professional shop and struggle to track stock and sales.',
+          'Buyers often cannot tell whether a shop is reliable and pay without a clear guarantee. ZennShop starts from this two-sided problem.'
+        ]},
+        {id:'reponse',label:'The response',title:'A marketplace in French, with prices in FCFA.',paragraphs:[
+          'ZennShop is a multi-vendor marketplace. A merchant creates a shop from a phone. A buyer finds a product, talks to the seller, pays with Mobile Money and follows the order.',
+          'The product brings together a customer space, a seller space and an administration space. Shops can be verified with a trust badge, customer reviews and direct WhatsApp contact. Payments use Wave, Orange Money, MTN or Moov.',
+          'v1 also covers catalogue, stock, variants, promotions and delivery per shop. Real-time messaging connects buyer and seller.'
+        ]},
+        {id:'role',label:'My role',title:'From the design system to the back-end.',paragraphs:[
+          'I designed the product, its design system and its main flows. I built the front-end and back-end, then created the launch film in two formats.',
+          'The design follows a 60 / 30 / 10 rule: neutral surfaces, a dark ink structure and a restrained gold accent. Fraunces carries headings, Manrope the body text and JetBrains Mono the prices. Spacing and radii come from one system reused across pages.'
+        ]},
+        {id:'technique',label:'The technical side',title:'Next.js for the storefront, NestJS for business rules.',paragraphs:[
+          'The front-end uses Next.js 16 and React 19 with server components for SEO and Tailwind CSS 4. The back-end is a NestJS 11 API organised into 23 modules: authentication, shops, products, orders, payments, KYC, messaging, notifications and storage.',
+          'Data lives in PostgreSQL with Prisma, using a relational multi-vendor schema. Socket.io carries messaging and notifications. PayDunya handles payments, receipts and refunds. SEO includes server-side metadata, JSON-LD structured data, section sitemaps and a Google Merchant feed.'
+        ]},
+        {id:'resultat',label:'The outcome',title:'A v1 ready and running locally.',paragraphs:[
+          'The first version is functional and runs on my machine. It has no public URL yet. A walkthrough is available on request by email or WhatsApp.',
+          'The project’s internal reports state 90 green front-end tests, a build of 100 static pages, no horizontal overflow from 320 px to 1920 px, and a catalogue tested up to 10,000 products. These figures describe internal checks, not an external audit or real adoption.',
+          'The screenshots show the home page, marketplace, a shop, a product page, search, sign-in and the mobile version.'
+        ],highlight:'SaaS · v1 available (local)'},
+        {id:'limites',label:'Limitations',title:'A product ready to show, not yet a public service.',paragraphs:[
+          'ZennShop has no public demo URL for now. The portfolio exposes no local address and no fake link. No revenue, subscriber count or order volume is claimed.',
+          'v1 is ready for a walkthrough. It should not be read as a service already operating at scale. The technical figures come from internal reports and keep that context.'
         ]},
       ],
     },

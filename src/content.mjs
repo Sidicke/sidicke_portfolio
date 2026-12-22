@@ -110,6 +110,55 @@ export const projects = [
       ] },
     ],
   },
+  {
+    slug: 'zennshop', name: 'ZennShop', category: 'SaaS développé', year: '2026', kind: 'saas',
+    title: 'Un produit SaaS que j’ai conçu et développé.',
+    summary: 'Une marketplace multi-vendeur pour l’Afrique de l’Ouest : boutiques vérifiées, paiement Mobile Money et suivi des commandes. La première version tourne en local, avec une démo sur demande.',
+    role: 'Conception produit, design system, développement front-end et back-end, film de lancement',
+    context: 'Produit SaaS · v1 disponible en local', status: 'SaaS · v1 disponible (en local)', badgeTone: 'ok', deploymentState: 'local_only',
+    tags: ['Next.js 16', 'React 19', 'NestJS 11', 'PostgreSQL / Prisma', 'Tailwind CSS 4', 'Socket.io', 'PayDunya'], cover: null,
+    takeaway: 'Un produit pensé pour un commerce qui se fait déjà sur WhatsApp, avec une vitrine, des commandes et des paiements au même endroit.',
+    media: {
+      screenshots: [
+        { src: '/media/projects/zennshop/01-accueil.webp', width: 1440, height: 844, label: 'Accueil' },
+        { src: '/media/projects/zennshop/02-marketplace.webp', width: 1440, height: 844, label: 'Marketplace' },
+        { src: '/media/projects/zennshop/03-boutique.webp', width: 1440, height: 844, label: 'Boutique vendeur' },
+        { src: '/media/projects/zennshop/04-produit.webp', width: 1440, height: 844, label: 'Fiche produit' },
+        { src: '/media/projects/zennshop/05-recherche.webp', width: 1440, height: 844, label: 'Recherche' },
+        { src: '/media/projects/zennshop/06-connexion.webp', width: 1440, height: 844, label: 'Connexion' },
+        { src: '/media/projects/zennshop/07-marketplace-mobile.webp', width: 375, height: 844, label: 'Marketplace mobile' },
+      ],
+      videoProofIds: ['zennshop-demo'],
+    },
+    chapters: [
+      { id: 'probleme', label: 'Le problème', title: 'Un commerçant vend surtout par WhatsApp. L’acheteur, lui, veut une garantie.', paragraphs: [
+        'Au Bénin et dans la sous-région, beaucoup de commerçants vendent par WhatsApp et sur les réseaux sociaux. Ils perdent des commandes, n’ont pas de vitrine professionnelle et suivent mal leur stock et leurs ventes.',
+        'De son côté, l’acheteur ne sait pas toujours si la boutique est fiable. Il paie souvent sans garantie claire. ZennShop part de ce double problème, pas d’une envie de créer une place de marché de plus.'
+      ] },
+      { id: 'reponse', label: 'La réponse', title: 'Une marketplace en français, avec des prix en FCFA.', paragraphs: [
+        'ZennShop est une marketplace multi-vendeur. Le vendeur crée sa boutique depuis son téléphone. L’acheteur trouve un produit, discute avec le vendeur, paie en Mobile Money et suit sa commande.',
+        'Le produit réunit un espace client, un espace vendeur et un espace d’administration. Les boutiques peuvent être vérifiées, avec un badge de confiance, des avis clients et un contact WhatsApp direct. Le paiement passe par Wave, Orange Money, MTN ou Moov.',
+        'La v1 comprend aussi le catalogue, le stock, les variantes, les promotions et la livraison par boutique. Une messagerie temps réel relie l’acheteur et le vendeur.'
+      ] },
+      { id: 'role', label: 'Mon rôle', title: 'Du design system au back-end.', paragraphs: [
+        'J’ai conçu le produit, son design system et ses parcours principaux. J’ai développé le front-end et le back-end, puis réalisé le film de lancement en deux formats.',
+        'Le design suit une règle 60 / 30 / 10 : surfaces neutres, structure en encre foncée, accent or discret. Fraunces porte les titres, Manrope le texte et JetBrains Mono les prix. Les espacements et les rayons viennent d’un seul système, réutilisé sur les pages.'
+      ] },
+      { id: 'technique', label: 'La technique', title: 'Next.js pour la vitrine, NestJS pour les règles métier.', paragraphs: [
+        'Le front-end utilise Next.js 16 et React 19, avec des composants serveur pour le référencement et Tailwind CSS 4. Le back-end est une API NestJS 11 organisée en 23 modules : authentification, boutiques, produits, commandes, paiements, KYC, messagerie, notifications et stockage.',
+        'Les données sont dans PostgreSQL avec Prisma, selon un schéma relationnel multi-vendeur. Socket.io porte la messagerie et les notifications. PayDunya gère les paiements, les reçus et les remboursements. Le référencement comprend les métadonnées côté serveur, les données structurées JSON-LD, des sitemaps par section et un flux Google Merchant.'
+      ] },
+      { id: 'resultat', label: 'Le résultat', title: 'Une v1 prête, qui tourne en local.', paragraphs: [
+        'La première version est fonctionnelle et tourne sur ma machine. Elle n’a pas encore d’URL publique. Une démonstration se demande directement par e-mail ou WhatsApp.',
+        'Les rapports internes du projet indiquent 90 tests front-end au vert, un build de 100 pages statiques, aucun débordement horizontal de 320 px à 1920 px et un catalogue testé jusqu’à 10 000 produits. Ces chiffres décrivent des vérifications internes, pas un audit externe ni une adoption réelle.',
+        'Les captures présentent l’accueil, la marketplace, une boutique, une fiche produit, la recherche, la connexion et la version mobile.'
+      ], highlight: 'SaaS · v1 disponible (en local)' },
+      { id: 'limites', label: 'Les limites', title: 'Un produit prêt à montrer, pas encore un service public.', paragraphs: [
+        'ZennShop n’a pas d’URL de démonstration publique pour le moment. Le portfolio n’expose ni adresse locale ni lien factice. Aucun chiffre d’affaires, nombre d’abonnés ou volume de commandes n’est revendiqué.',
+        'La v1 est prête à être montrée en démonstration. Elle ne doit pas être lue comme un service déjà exploité à grande échelle. Les chiffres techniques viennent des rapports internes et gardent ce contexte.'
+      ] },
+    ],
+  },
 ];
 export const automation = {
   slug: 'automatisation-prospection', name: 'Prospection, sous contrôle', category: 'Automatisation de services', year: '', kind: 'workflow',

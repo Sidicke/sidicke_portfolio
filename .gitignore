@@ -16,9 +16,15 @@ __pycache__/
 
 # Documents et médias de travail locaux
 /portfolio-astra/
+/aboubakar-portfolio-kit-v3/
 /docs/
 /fiche.md
 /*.jpeg
 /*.jpg
 /*.png
 /*.mp4
+
+# Outils locaux et rendus sources
+/.tools/
+/renders/
+/media/
